@@ -1,0 +1,22 @@
+date: 2026-12-29 08:43:20 UTC+03:00
+platform: windows-dev
+os: Windows 10 Enterprise LTSC 2021, build 19044
+cpu: Intel(R) Core(TM) i7-14700
+logical cpus: 28
+power plan: Customized Peak (ConfigMgr)
+clock step: 100 ns
+compiler: 15.2.0, C++ 201703
+options: --scopes timer --periods 1000,5000 --duration 20 --csv results/windows_timer.csv
+20 s per case, 0 load threads; times in microseconds
+
+ period scope  cpus  via        bytes metric        p50       p99     p99.9       max  misses
+   1000 timer  1     hires          0 wake       217.09    524.29    778.24   1564.90       2
+   1000 timer  1     waitable       0 wake       450.56    970.75   1024.00   1161.30      46
+   1000 timer  1     sleep          0 wake       958.46   1990.65   2023.42   2092.30    9609
+   1000 timer  1     hybrid         0 wake         0.00      0.20    378.88   3511.40      10
+   1000 timer  1     spin           0 wake         0.00      0.10     29.31     68.30       0
+   5000 timer  1     hires          0 wake       239.62   1028.10   1105.92   1133.50       0
+   5000 timer  1     waitable       0 wake       184.32   1036.29   1228.80   2324.70       0
+   5000 timer  1     sleep          0 wake       794.62   1990.65   2048.00   2096.20       0
+   5000 timer  1     hybrid         0 wake         0.40    475.13    598.01    743.70       0
+   5000 timer  1     spin           0 wake         0.00      0.10     18.05     49.80       0

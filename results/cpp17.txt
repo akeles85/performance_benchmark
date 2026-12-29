@@ -1,0 +1,69 @@
+note: header added on 2026-12-29; the program did not record it at the time
+date: 2026-12-28 15:10 UTC+03:00 (time the file was written)
+platform: windows-dev
+os: Windows 10 Enterprise LTSC 2021, build 19044 (assumed: the same PC)
+cpu: Intel(R) Core(TM) i7-14700 (assumed: the same PC)
+logical cpus: 28 (assumed: the same PC)
+clock step: 100 ns
+options: --periods 0,1000 --sizes 64 --duration 2 (inferred from the results)
+platform windows-dev, clock step 100 ns
+NOTE: skipping mq, which needs POSIX message queues
+NOTE: skipping pcv, which needs POSIX process-shared condition variables
+2 s per case, 0 load threads; times in microseconds
+
+ period scope  cpus  via     bytes metric        p50       p99     p99.9       max  misses
+      0 intra  1,2   spin       64 oneway       0.10      0.20      0.20    375.40       0
+      0 intra  1,2   spin       64 rtt          0.20      0.30      0.30    375.90       0
+      0 inter  1,2   spin       64 oneway       0.10      0.20      0.20    249.90       0
+      0 inter  1,2   spin       64 rtt          0.20      0.30      0.30    250.10       0
+      0 intra  1,2   sem        64 oneway       2.01      2.21      4.32   2298.40       0
+      0 intra  1,2   sem        64 rtt          3.90      4.32      8.13   2479.20       0
+      0 inter  1,2   sem        64 oneway       1.90      2.21      4.32   1873.10       0
+      0 inter  1,2   sem        64 rtt          3.81      4.61     11.65   1875.60       0
+      0 intra  1,1   sem        64 oneway       0.50      0.60      0.90     77.80       0
+      0 intra  1,1   sem        64 rtt          1.10      1.21      1.90     92.70       0
+      0 inter  1,1   sem        64 oneway       0.60      0.70      1.10     78.40       0
+      0 inter  1,1   sem        64 rtt          1.30      1.41      3.21     80.10       0
+      0 intra  1,2   cv         64 oneway       2.30      2.61      5.41   2519.40       0
+      0 intra  1,2   cv         64 rtt          4.70      5.21     16.13   2523.00       0
+      0 intra  1,1   cv         64 oneway       0.80      0.90      1.50     77.90       0
+      0 intra  1,1   cv         64 rtt          1.61      1.70      3.71     78.90       0
+   1000 timer  1     -           0 wake       221.18    622.59    827.39    893.30       0
+   1000 intra  1,2   spin       64 oneway       0.30      1.00     18.30     24.10       0
+   1000 intra  1,2   spin       64 rtt          0.40      1.41     18.56     24.40       0
+   1000 intra  1,2   spin       64 cycle      169.98    507.90    552.96    623.90       0
+   1000 inter  1,2   spin       64 oneway       0.30      0.90     22.91     34.80       0
+   1000 inter  1,2   spin       64 rtt          0.50      1.30     23.42     35.00       0
+   1000 inter  1,2   spin       64 cycle      239.62    516.10    581.63    767.60       0
+   1000 intra  1,2   sem        64 oneway      11.13     18.05     73.22    984.40       3
+   1000 intra  1,2   sem        64 rtt         21.38     33.79    162.81    987.20       3
+   1000 intra  1,2   sem        64 cycle      196.61    536.58   1007.62   1042.20       3
+   1000 inter  1,2   sem        64 oneway      11.01     15.04     24.70     34.90       0
+   1000 inter  1,2   sem        64 rtt         21.12     31.10     77.82    288.90       0
+   1000 inter  1,2   sem        64 cycle      227.33    532.48    696.32    972.60       0
+   1000 intra  1,1   sem        64 oneway       4.01      5.73      7.52     20.80       0
+   1000 intra  1,1   sem        64 rtt          7.01      9.73     15.10     28.00       0
+   1000 intra  1,1   sem        64 cycle      230.40    573.44    839.68    955.50       0
+   1000 inter  1,1   sem        64 oneway       4.93      8.13     10.56     12.60       3
+   1000 inter  1,1   sem        64 rtt          9.02     13.12     17.92    181.10       3
+   1000 inter  1,1   sem        64 cycle      243.71    573.44   1015.81   1073.30       3
+   1000 intra  1,2   cv         64 oneway      13.82     16.89     22.27     54.30       0
+   1000 intra  1,2   cv         64 rtt         26.37     35.58     98.81    391.30       0
+   1000 intra  1,2   cv         64 cycle      278.53    585.73    839.68    906.60       0
+   1000 intra  1,1   cv         64 oneway       6.30      9.41     14.34     74.70       0
+   1000 intra  1,1   cv         64 rtt         11.71     16.25     21.63     80.70       0
+   1000 intra  1,1   cv         64 cycle      268.29    577.53    700.41    994.10       0
+
+round trips compared; difference = inter - intra, lowest .. highest of 5 rounds; - = works only between threads
+
+ period cpus  via     bytes  p50 intra  p50 inter           difference  max intra  max inter
+      0 1,2   spin       64       0.20       0.20     +0.00 ..   +0.00     375.90     250.10
+      0 1,2   sem        64       3.90       3.81     -0.10 ..   -0.10    2479.20    1875.60
+      0 1,1   sem        64       1.10       1.30     +0.20 ..   +0.20      92.70      80.10
+      0 1,2   cv         64       4.70          -                    -    2523.00          -
+      0 1,1   cv         64       1.61          -                    -      78.90          -
+   1000 1,2   spin       64       0.40       0.50     -0.10 ..   +0.40      24.40      35.00
+   1000 1,2   sem        64      21.38      21.12     -8.32 ..   +8.38     987.20     288.90
+   1000 1,1   sem        64       7.01       9.02     -0.10 ..   +4.00      28.00     181.10
+   1000 1,2   cv         64      26.37          -                    -     391.30          -
+   1000 1,1   cv         64      11.71          -                    -      80.70          -

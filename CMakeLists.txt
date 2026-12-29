@@ -1,0 +1,35 @@
+cmake_minimum_required(VERSION 3.13)
+project(ipcbench CXX)
+
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Xenomai: -DXENO_CONFIG=/usr/xenomai/bin/xeno-config
+set(XENO_CONFIG "" CACHE FILEPATH "Path to xeno-config; empty for a plain build")
+
+if(WIN32)
+  add_executable(ipcbench src/main.cc src/transport.cc src/plat_win32.cc)
+  target_link_libraries(ipcbench PRIVATE winmm)
+else()
+  add_executable(ipcbench src/main.cc src/transport.cc src/plat_posix.cc)
+endif()
+target_include_directories(ipcbench PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_options(ipcbench PRIVATE -Wall -Wextra)
+
+if(XENO_CONFIG)
+  foreach(kind cflags ldflags)
+    execute_process(COMMAND ${XENO_CONFIG} --posix --${kind}
+      OUTPUT_VARIABLE out OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE rc)
+    if(NOT rc EQUAL 0)
+      message(FATAL_ERROR "${XENO_CONFIG} --posix --${kind} failed")
+    endif()
+    separate_arguments(xeno_${kind} UNIX_COMMAND "${out}")
+  endforeach()
+  target_compile_options(ipcbench PRIVATE ${xeno_cflags})
+  target_link_libraries(ipcbench PRIVATE ${xeno_ldflags})
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  target_link_libraries(ipcbench PRIVATE pthread rt)
+endif()
